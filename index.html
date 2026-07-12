@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijay Nand | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: #050505; color: #e5e5e5; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.4); }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(140px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(140px) rotate(-360deg); }
+        }
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .animate-fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fade-in-left { animation: fadeInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fade-in-right { animation: fadeInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-scale-in { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+
+        .opacity-0-init { opacity: 0; }
+
+        .gradient-text {
+            background: linear-gradient(to bottom, #fff, rgba(255,255,255,0.9), rgba(255,255,255,0.5));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-blue {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card-hover:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            background: rgba(10, 10, 10, 0.9);
+        }
+
+        .photo-ring {
+            background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, #ec4899, #f97316, #3b82f6);
+            padding: 3px;
+            border-radius: 9999px;
+            animation: rotate 4s linear infinite;
+        }
+
+        .project-card-img {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card:hover .project-card-img {
+            transform: scale(1.05);
+        }
+
+        .skill-bar-fill {
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-blur {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .toast {
+            animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .toast-exit {
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards;
+        }
+
+        .orbit-dot { animation: orbit 8s linear infinite; }
+        .orbit-dot-2 { animation: orbit 12s linear infinite reverse; }
+        .orbit-dot-3 { animation: orbit 10s linear infinite; animation-delay: -3s; }
+
+        .link-underline {
+            position: relative;
+        }
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        .link-underline:hover::after {
+            width: 100%;
+        }
+
+        .live-badge {
+            background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-grid">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-[#050505] flex items-center justify-center transition-opacity duration-700">
+        <div class="flex flex-col items-center gap-4">
+            <div class="w-10 h-10 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+            <span class="text-sm text-neutral-400 font-medium tracking-wider">LOADING PORTFOLIO</span>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[90] flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5">
+        <div class="max-w-6xl mx-auto h-16 flex items-center justify-between px-4">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center border border-blue-500/30 group-hover:bg-blue-500/30 transition-colors duration-150">
+                    <span class="text-blue-400 font-bold text-sm">VN</span>
+                </div>
+                <span class="text-white font-semibold text-sm tracking-tight hidden sm:block">Vijay Nand</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#about" class="nav-link px-3 py-2 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-150">About</a>
+                <a href="#skills" class="nav-link px-3 py-2 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-150">Skills</a>
+                <a href="#projects" class="nav-link px-3 py-2 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-150">Projects</a>
+                <a href="#experience" class="nav-link px-3 py-2 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-150">Experience</a>
+                <a href="#contact" class="nav-link px-3 py-2 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-150">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="https://www.linkedin.com/in/vijay-nand-992814304" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-blue-500/20 border border-white/5 hover:border-blue-500/30 flex items-center justify-center transition-all duration-150" title="LinkedIn Profile">
+                    <svg class="w-4 h-4 text-neutral-400 hover:text-blue-400 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://github.com/vijay0778" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/20 flex items-center justify-center transition-all duration-150 hidden sm:flex" title="GitHub Profile">
+                    <svg class="w-4 h-4 text-neutral-400 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="#contact" class="hidden sm:flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg transition-colors duration-150 shadow-[0_0_20px_rgba(37,99,235,0.3)]">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    Hire Me
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 flex items-center justify-center transition-colors">
+                    <i data-lucide="menu" class="w-4 h-4 text-neutral-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-white/5 bg-[#050505]/95 backdrop-blur-xl">
+            <div class="px-4 py-3 flex flex-col gap-1">
+                <a href="#about" class="mobile-nav-link px-3 py-2.5 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">About</a>
+                <a href="#skills" class="mobile-nav-link px-3 py-2.5 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Skills</a>
+                <a href="#projects" class="mobile-nav-link px-3 py-2.5 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Projects</a>
+                <a href="#experience" class="mobile-nav-link px-3 py-2.5 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Experience</a>
+                <a href="#contact" class="mobile-nav-link px-3 py-2.5 text-sm text-neutral-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Contact</a>
+                <div class="border-t border-white/5 mt-2 pt-2 flex gap-2">
+                    <a href="https://www.linkedin.com/in/vijay-nand-992814304" target="_blank" class="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-white/5 text-xs text-neutral-400 hover:text-white transition-all">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/vijay0778" target="_blank" class="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-white/5 text-xs text-neutral-400 hover:text-white transition-all">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 py-20 w-full">
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                <div class="flex-1 text-center md:text-left">
+                    <div class="opacity-0-init animate-fade-in">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            <span class="text-xs font-medium text-blue-400 tracking-wide">Available for Opportunities</span>
+                        </div>
+                    </div>
+
+                    <h1 class="opacity-0-init animate-fade-in-up delay-100 text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-4">
+                        <span class="gradient-text">Hi, I'm</span><br>
+                        <span class="gradient-text-blue">Vijay Nand</span>
+                    </h1>
+
+                    <p class="opacity-0-init animate-fade-in-up delay-200 text-lg md:text-xl text-neutral-400 mb-3 font-medium">
+                        Full Stack Developer & AI Enthusiast
+                    </p>
+
+                    <p class="opacity-0-init animate-fade-in-up delay-300 text-sm md:text-base text-neutral-500 leading-relaxed max-w-lg mb-8 mx-auto md:mx-0">
+                        Passionate about building innovative web applications, integrating AI-powered solutions, and creating seamless digital experiences that make a difference.
+                    </p>
+
+                    <div class="opacity-0-init animate-fade-in-up delay-400 flex flex-col sm:flex-row items-center gap-3 justify-center md:justify-start">
+                        <a href="#projects" class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-lg transition-all duration-150 shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]">
+                            <i data-lucide="folder-open" class="w-4 h-4"></i>
+                            View Projects
+                        </a>
+                        <a href="https://www.linkedin.com/in/vijay-nand-992814304" target="_blank" rel="noopener" class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white text-sm font-semibold rounded-lg transition-all duration-150">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            LinkedIn Profile
+                        </a>
+                    </div>
+
+                    <div class="opacity-0-init animate-fade-in-up delay-500 flex items-center gap-8 mt-10 justify-center md:justify-start">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white" id="stat-projects">0</div>
+                            <div class="text-xs text-neutral-500 mt-0.5">Projects</div>
+                        </div>
+                        <div class="w-px h-8 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white" id="stat-tech">0</div>
+                            <div class="text-xs text-neutral-500 mt-0.5">Technologies</div>
+                        </div>
+                        <div class="w-px h-8 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white" id="stat-certs">0</div>
+                            <div class="text-xs text-neutral-500 mt-0.5">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Photo -->
+                <div class="opacity-0-init animate-scale-in delay-300 flex-shrink-0 relative">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="orbit-dot w-2.5 h-2.5 rounded-full bg-blue-500/60"></div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="orbit-dot-2 w-2 h-2 rounded-full bg-purple-500/40"></div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="orbit-dot-3 w-1.5 h-1.5 rounded-full bg-pink-500/50"></div>
+                    </div>
+
+                    <div class="photo-ring animate-float">
+                        <div class="w-64 h-64 md:w-72 md:h-72 rounded-full overflow-hidden bg-[#111]">
+                            <img src="https://z-cdn-media.chatglm.cn/files/fa39f9d2-8b99-4655-8b13-2c7d35c9c5f3.jpg?auth_key=1883866535-d7fc35633fd445358ff365d440b7048c-0-94085ef91e23d596244e4939ce455701" alt="Vijay Nand" class="w-full h-full object-cover object-center" />
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-2 -right-2 glass-card rounded-xl px-3 py-2 flex items-center gap-2 animate-float" style="animation-delay: 1s;">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                            <i data-lucide="code-2" class="w-4 h-4 text-blue-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-white">Developer</div>
+                            <div class="text-[10px] text-neutral-500">Full Stack</div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -top-2 -left-2 glass-card rounded-xl px-3 py-2 flex items-center gap-2 animate-float" style="animation-delay: 0.5s;">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <i data-lucide="brain" class="w-4 h-4 text-purple-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-white">AI</div>
+                            <div class="text-[10px] text-neutral-500">Enthusiast</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0-init animate-fade-in delay-800">
+            <div class="flex flex-col items-center gap-2">
+                <span class="text-[10px] text-neutral-600 uppercase tracking-widest">Scroll</span>
+                <div class="w-5 h-8 rounded-full border border-white/10 flex items-start justify-center p-1">
+                    <div class="w-1 h-2 bg-blue-500/60 rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 md:py-32">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
+                    <i data-lucide="user" class="w-3 h-3 text-blue-400"></i>
+                    <span class="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">About Me</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight gradient-text mb-3">Know Who I Am</h2>
+                <p class="text-sm text-neutral-500 max-w-md mx-auto">A passionate developer on a mission to build impactful digital solutions</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="scroll-reveal glass-card rounded-2xl p-8 glass-card-hover transition-all duration-300">
+                    <h3 class="text-lg font-semibold tracking-tight text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-blue-400"></i>
+                        Who Am I?
+                    </h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed mb-4">
+                        I'm <span class="text-white font-medium">Vijay Nand</span>, a dedicated Full Stack Developer with a strong passion for creating modern web applications and integrating artificial intelligence into practical solutions. I thrive on solving complex problems and turning ideas into reality through clean, efficient code.
+                    </p>
+                    <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+                        From building responsive frontends to developing robust backend systems and deploying AI-powered features, I enjoy working across the full stack to deliver complete, polished products. My project <a href="https://vijay0778.github.io/Pixora/" target="_blank" class="text-blue-400 hover:text-blue-300 link-underline transition-colors">Pixora</a> is a testament to this — an AI-powered image discovery platform.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex items-center gap-2 text-sm">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span class="text-neutral-400">India</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span class="text-neutral-400">Computer Science</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span class="text-neutral-400">Full Stack Dev</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <i data-lucide="languages" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                            <span class="text-neutral-400">Hindi, English</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal space-y-4">
+                    <div class="glass-card rounded-2xl p-6 glass-card-hover transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="layout" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Frontend Development</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed">Building responsive, interactive UIs with React, Next.js, Tailwind CSS, and modern JavaScript frameworks.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 glass-card-hover transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="server" class="w-5 h-5 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Backend Development</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed">Designing scalable APIs and server-side applications with Node.js, Express, Python, and database management.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 glass-card-hover transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="brain-circuit" class="w-5 h-5 text-pink-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">AI Integration</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed">Integrating AI/ML capabilities — image analysis, NLP, smart search, and recommendation systems into applications.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 glass-card-hover transition-all duration-300 group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="database" class="w-5 h-5 text-orange-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Database & DevOps</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed">Managing databases (MongoDB, SQL), deployment workflows, and cloud infrastructure for production apps.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-24 md:py-32">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/2 left-0 w-[300px] h-[300px] bg-purple-500/5 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
+                    <i data-lucide="zap" class="w-3 h-3 text-blue-400"></i>
+                    <span class="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Skills & Tools</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight gradient-text mb-3">My Tech Arsenal</h2>
+                <p class="text-sm text-neutral-500 max-w-md mx-auto">Technologies and tools I use to bring ideas to life</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="scroll-reveal glass-card rounded-2xl p-6 glass-card-hover transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                            <i data-lucide="monitor" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-white">Frontend</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">React / Next.js</span><span class="text-neutral-500">90%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" data-width="90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">JavaScript / TypeScript</span><span class="text-neutral-500">85%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full" data-width="85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">Tailwind CSS</span><span class="text-neutral-500">92%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-cyan-500 to-teal-400 rounded-full" data-width="92%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">HTML5 / CSS3</span><span class="text-neutral-500">95%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-orange-500 to-yellow-400 rounded-full" data-width="95%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal glass-card rounded-2xl p-6 glass-card-hover transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                            <i data-lucide="terminal" class="w-5 h-5 text-purple-400"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-white">Backend</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">Node.js / Express</span><span class="text-neutral-500">85%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-purple-500 to-purple-400 rounded-full" data-width="85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">Python / Django</span><span class="text-neutral-500">80%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-green-500 to-emerald-400 rounded-full" data-width="80%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">REST APIs / GraphQL</span><span class="text-neutral-500">82%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-pink-500 to-rose-400 rounded-full" data-width="82%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">MongoDB / SQL</span><span class="text-neutral-500">78%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-yellow-500 to-amber-400 rounded-full" data-width="78%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal glass-card rounded-2xl p-6 glass-card-hover transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-5 h-5 text-pink-400"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-white">AI & Tools</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">OpenAI / Gemini API</span><span class="text-neutral-500">85%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-pink-500 to-purple-400 rounded-full" data-width="85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">Image Analysis AI</span><span class="text-neutral-500">80%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-blue-500 to-pink-400 rounded-full" data-width="80%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">Git / GitHub</span><span class="text-neutral-500">90%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-gray-400 to-gray-300 rounded-full" data-width="90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-neutral-400">Vercel / Netlify</span><span class="text-neutral-500">88%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-teal-500 to-cyan-400 rounded-full" data-width="88%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-reveal flex flex-wrap items-center justify-center gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">React</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Next.js</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">JavaScript</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">TypeScript</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Node.js</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Express</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Python</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Tailwind CSS</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">MongoDB</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">SQL</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Git</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">OpenAI API</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Gemini API</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Vercel</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-neutral-400 font-medium">Figma</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-24 md:py-32">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/3 right-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
+                    <i data-lucide="rocket" class="w-3 h-3 text-blue-400"></i>
+                    <span class="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Featured Projects</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight gradient-text mb-3">What I've Built</h2>
+                <p class="text-sm text-neutral-500 max-w-md mx-auto">A showcase of projects that demonstrate my skills and passion</p>
+            </div>
+
+            <!-- Project 1: Pixora — FEATURED with real Live Demo URL -->
+            <div class="scroll-reveal mb-10">
+                <div class="project-card glass-card rounded-2xl overflow-hidden glass-card-hover transition-all duration-300 group">
+                    <div class="grid md:grid-cols-2 gap-0">
+                        <div class="relative overflow-hidden bg-[#0a0a0a]">
+                            <div class="aspect-video md:aspect-auto md:h-full overflow-hidden">
+                                <img src="https://z-cdn-media.chatglm.cn/files/321a71d3-9815-404f-81e9-0d7ccbbfa125.png?auth_key=1883866535-430a5b1ed12047ddbd29d23202f43595-0-73ec2c8867dabec759196c64077bf499" alt="Pixora - Image Search Platform" class="project-card-img w-full h-full object-cover object-top" />
+                            </div>
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-[10px] font-bold text-blue-400 uppercase tracking-wider">Featured</span>
+                                <span class="live-badge px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30 text-[10px] font-bold text-green-400 uppercase tracking-wider flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                                    Live
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-8 flex flex-col justify-center">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded-md bg-blue-500/10 text-[10px] font-bold text-blue-400 uppercase tracking-wider">Full Stack</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-purple-500/10 text-[10px] font-bold text-purple-400 uppercase tracking-wider">AI Powered</span>
+                            </div>
+
+                            <h3 class="text-xl font-semibold tracking-tight text-white mb-2 flex items-center gap-2">
+                                <i data-lucide="image" class="w-5 h-5 text-blue-400"></i>
+                                Pixora
+                            </h3>
+                            <p class="text-sm text-neutral-400 leading-relaxed mb-5">
+                                A comprehensive image & PDF discovery platform with AI-powered analysis. Features include text-based image search, reverse image search, AI image analysis, university & school finder, and interactive map integration.
+                            </p>
+
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500 font-medium">React</span>
+                                <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500 font-medium">Next.js</span>
+                                <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500 font-medium">Node.js</span>
+                                <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500 font-medium">MongoDB</span>
+                                <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500 font-medium">OpenAI API</span>
+                                <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500 font-medium">Tailwind CSS</span>
+                                <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500 font-medium">Map API</span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <a href="https://vijay0778.github.io/Pixora/" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg transition-colors duration-150 shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]">
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    Live Demo
+                                </a>
+                                <a href="https://github.com/vijay0778/Pixora" target="_blank" rel="noopener" class="flex items-center gap-1.5 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-semibold rounded-lg transition-colors duration-150">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                    Source Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Projects Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 2 -->
+                <div class="scroll-reveal project-card glass-card rounded-2xl overflow-hidden glass-card-hover transition-all duration-300 group">
+                    <div class="relative aspect-video bg-[#0a0a0a] overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-purple-900/30 to-blue-900/30 flex items-center justify-center">
+                            <div class="text-center">
+                                <i data-lucide="shopping-cart" class="w-12 h-12 text-purple-400/60 mx-auto mb-2"></i>
+                                <span class="text-xs text-neutral-600">E-Commerce Platform</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-purple-500/10 text-[10px] font-bold text-purple-400 uppercase tracking-wider">Full Stack</span>
+                        </div>
+                        <h3 class="text-base font-semibold tracking-tight text-white mb-2">E-Commerce Store</h3>
+                        <p class="text-xs text-neutral-500 leading-relaxed mb-4">A fully functional e-commerce platform with product management, cart system, payment integration, and admin dashboard.</p>
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">React</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">Node.js</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">MongoDB</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">Stripe</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/vijay0778" target="_blank" rel="noopener" class="flex items-center gap-1 text-xs text-neutral-500 hover:text-white transition-colors">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="scroll-reveal project-card glass-card rounded-2xl overflow-hidden glass-card-hover transition-all duration-300 group">
+                    <div class="relative aspect-video bg-[#0a0a0a] overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-green-900/30 to-teal-900/30 flex items-center justify-center">
+                            <div class="text-center">
+                                <i data-lucide="message-square" class="w-12 h-12 text-green-400/60 mx-auto mb-2"></i>
+                                <span class="text-xs text-neutral-600">Chat Application</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-green-500/10 text-[10px] font-bold text-green-400 uppercase tracking-wider">Real-Time</span>
+                        </div>
+                        <h3 class="text-base font-semibold tracking-tight text-white mb-2">Real-Time Chat App</h3>
+                        <p class="text-xs text-neutral-500 leading-relaxed mb-4">A real-time messaging application with WebSocket support, group chats, file sharing, and online status indicators.</p>
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">React</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">Socket.io</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">Express</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">MongoDB</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/vijay0778" target="_blank" rel="noopener" class="flex items-center gap-1 text-xs text-neutral-500 hover:text-white transition-colors">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="scroll-reveal project-card glass-card rounded-2xl overflow-hidden glass-card-hover transition-all duration-300 group">
+                    <div class="relative aspect-video bg-[#0a0a0a] overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-orange-900/30 to-red-900/30 flex items-center justify-center">
+                            <div class="text-center">
+                                <i data-lucide="bar-chart-3" class="w-12 h-12 text-orange-400/60 mx-auto mb-2"></i>
+                                <span class="text-xs text-neutral-600">Analytics Dashboard</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-orange-500/10 text-[10px] font-bold text-orange-400 uppercase tracking-wider">Dashboard</span>
+                        </div>
+                        <h3 class="text-base font-semibold tracking-tight text-white mb-2">Analytics Dashboard</h3>
+                        <p class="text-xs text-neutral-500 leading-relaxed mb-4">An interactive data visualization dashboard with real-time charts, filters, export options, and responsive design for business insights.</p>
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">Next.js</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">Chart.js</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">Tailwind</span>
+                            <span class="px-2 py-0.5 rounded bg-white/5 text-[10px] text-neutral-500">REST API</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com/vijay0778" target="_blank" rel="noopener" class="flex items-center gap-1 text-xs text-neutral-500 hover:text-white transition-colors">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GitHub CTA -->
+            <div class="scroll-reveal mt-10 text-center">
+                <a href="https://github.com/vijay0778" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-sm text-neutral-400 hover:text-white font-medium transition-all duration-200 group">
+                    <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    View All Projects on GitHub
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="relative py-24 md:py-32">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-blue-500/3 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
+                    <i data-lucide="trending-up" class="w-3 h-3 text-blue-400"></i>
+                    <span class="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Journey</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight gradient-text mb-3">Experience & Education</h2>
+                <p class="text-sm text-neutral-500 max-w-md mx-auto">My academic and professional journey so far</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="scroll-reveal">
+                    <h3 class="text-sm font-semibold text-white mb-6 flex items-center gap-2">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-blue-400"></i>
+                        Experience
+                    </h3>
+                    <div class="relative pl-6 border-l border-white/10 space-y-8">
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-blue-500/20 border-2 border-blue-500 flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                            </div>
+                            <div class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-white">Full Stack Developer</span>
+                                    <span class="text-[10px] text-neutral-500 bg-white/5 px-2 py-0.5 rounded">Freelance</span>
+                                </div>
+                                <p class="text-xs text-neutral-400 leading-relaxed mb-2">Building custom web applications for clients, integrating AI features, and managing end-to-end development from design to deployment. Built <a href="https://vijay0778.github.io/Pixora/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">Pixora</a> — an AI-powered image platform.</p>
+                                <span class="text-[10px] text-neutral-600">2024 - Present</span>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-purple-500/20 border-2 border-purple-500 flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-purple-400"></div>
+                            </div>
+                            <div class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-white">Web Developer Intern</span>
+                                    <span class="text-[10px] text-neutral-500 bg-white/5 px-2 py-0.5 rounded">Internship</span>
+                                </div>
+                                <p class="text-xs text-neutral-400 leading-relaxed mb-2">Developed and maintained web applications, collaborated with design teams, and implemented responsive UI components using modern frameworks.</p>
+                                <span class="text-[10px] text-neutral-600">2023 - 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal">
+                    <h3 class="text-sm font-semibold text-white mb-6 flex items-center gap-2">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-400"></i>
+                        Education
+                    </h3>
+                    <div class="relative pl-6 border-l border-white/10 space-y-8">
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+                            </div>
+                            <div class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-white">Bachelor's in Computer Science</span>
+                                    <span class="text-[10px] text-green-400 bg-green-500/10 px-2 py-0.5 rounded">Ongoing</span>
+                                </div>
+                                <p class="text-xs text-neutral-400 leading-relaxed mb-2">Studying core computer science fundamentals, data structures, algorithms, web technologies, and artificial intelligence.</p>
+                                <span class="text-[10px] text-neutral-600">2022 - Present</span>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-orange-500/20 border-2 border-orange-500 flex items-center justify-center">
+                                <div class="w-1.5 h-1.5 rounded-full bg-orange-400"></div>
+                            </div>
+                            <div class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-white">Higher Secondary (12th)</span>
+                                    <span class="text-[10px] text-neutral-500 bg-white/5 px-2 py-0.5 rounded">Completed</span>
+                                </div>
+                                <p class="text-xs text-neutral-400 leading-relaxed mb-2">Completed higher secondary education with focus on Science & Mathematics, building the foundation for a career in technology.</p>
+                                <span class="text-[10px] text-neutral-600">2020 - 2022</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="scroll-reveal mt-16">
+                <h3 class="text-sm font-semibold text-white mb-6 flex items-center gap-2 justify-center">
+                    <i data-lucide="award" class="w-4 h-4 text-blue-400"></i>
+                    Certifications & Achievements
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-xl p-4 glass-card-hover transition-all duration-300 text-center group">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="badge-check" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <h4 class="text-xs font-semibold text-white mb-1">Full Stack Web Dev</h4>
+                        <p class="text-[10px] text-neutral-500">Udemy Certification</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 glass-card-hover transition-all duration-300 text-center group">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="brain" class="w-5 h-5 text-purple-400"></i>
+                        </div>
+                        <h4 class="text-xs font-semibold text-white mb-1">AI & ML Fundamentals</h4>
+                        <p class="text-[10px] text-neutral-500">Coursera Certificate</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 glass-card-hover transition-all duration-300 text-center group">
+                        <div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="database" class="w-5 h-5 text-green-400"></i>
+                        </div>
+                        <h4 class="text-xs font-semibold text-white mb-1">MongoDB Developer</h4>
+                        <p class="text-[10px] text-neutral-500">MongoDB University</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 glass-card-hover transition-all duration-300 text-center group">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="cloud" class="w-5 h-5 text-orange-400"></i>
+                        </div>
+                        <h4 class="text-xs font-semibold text-white mb-1">Cloud Fundamentals</h4>
+                        <p class="text-[10px] text-neutral-500">AWS / Azure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24 md:py-32">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-blue-500/5 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
+                    <i data-lucide="mail" class="w-3 h-3 text-blue-400"></i>
+                    <span class="text-[11px] font-medium text-neutral-400 uppercase tracking-wider">Get In Touch</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight gradient-text mb-3">Let's Work Together</h2>
+                <p class="text-sm text-neutral-500 max-w-md mx-auto">Have a project in mind or want to collaborate? I'd love to hear from you.</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8">
+                <!-- Contact Info -->
+                <div class="md:col-span-2 space-y-4 scroll-reveal">
+                    <a href="https://www.linkedin.com/in/vijay-nand-992814304" target="_blank" rel="noopener" class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-500/20 transition-colors">
+                            <svg class="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-white">LinkedIn</div>
+                            <div class="text-[11px] text-neutral-500 group-hover:text-blue-400 transition-colors truncate">vijay-nand-992814304</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neutral-600 ml-auto flex-shrink-0 group-hover:text-blue-400 transition-colors"></i>
+                    </a>
+
+                    <a href="mailto:vijaynand0778@gmail.com" class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5 text-purple-400"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-white">Email</div>
+                            <div class="text-[11px] text-neutral-500 group-hover:text-purple-400 transition-colors truncate">vijaynand473@gmail.com</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neutral-600 ml-auto flex-shrink-0 group-hover:text-purple-400 transition-colors"></i>
+                    </a>
+
+                    <a href="tel:+919876543210" class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-green-500/20 transition-colors">
+                            <i data-lucide="phone" class="w-5 h-5 text-green-400"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-white">Phone</div>
+                            <div class="text-[11px] text-neutral-500 group-hover:text-green-400 transition-colors">+91 9076784913</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neutral-600 ml-auto flex-shrink-0 group-hover:text-green-400 transition-colors"></i>
+                    </a>
+
+                    <a href="https://github.com/vijay0778" target="_blank" rel="noopener" class="glass-card rounded-xl p-5 glass-card-hover transition-all duration-300 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-pink-500/20 transition-colors">
+                            <svg class="w-5 h-5 text-pink-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-white">GitHub</div>
+                            <div class="text-[11px] text-neutral-500 group-hover:text-pink-400 transition-colors truncate">github.com/vijay0778</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neutral-600 ml-auto flex-shrink-0 group-hover:text-pink-400 transition-colors"></i>
+                    </a>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-3 scroll-reveal">
+                    <form id="contact-form" class="glass-card rounded-2xl p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-medium text-neutral-400 mb-2">Your Name</label>
+                                <input type="text" name="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-neutral-400 mb-2">Your Email</label>
+                                <input type="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-neutral-400 mb-2">Subject</label>
+                            <input type="text" name="subject" required placeholder="Project Collaboration" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-neutral-400 mb-2">Message</label>
+                            <textarea name="message" required rows="5" placeholder="Tell me about your project..." class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full flex items-center justify-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-lg transition-all duration-150 shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)]">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send Message
+                        </button>
+                        <p class="text-[11px] text-neutral-600 text-center">Or reach me directly at <a href="mailto:vijaynand473@gmail.com" class="text-blue-400 hover:text-blue-300 transition-colors">vijaynand473@gmail.com</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-blue-500/20 flex items-center justify-center border border-blue-500/30">
+                        <span class="text-blue-400 font-bold text-xs">VN</span>
+                    </div>
+                    <span class="text-sm text-neutral-500">© 2025 Vijay Nand. All rights reserved.</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.linkedin.com/in/vijay-nand-992814304" target="_blank" rel="noopener" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-blue-500/20 border border-white/5 hover:border-blue-500/30 flex items-center justify-center transition-all duration-150" title="LinkedIn">
+                        <svg class="w-3.5 h-3.5 text-neutral-500 hover:text-blue-400 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://github.com/vijay0778" target="_blank" rel="noopener" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/20 flex items-center justify-center transition-all duration-150" title="GitHub">
+                        <svg class="w-3.5 h-3.5 text-neutral-500 hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="mailto:vijaynand473@gmail.com" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-white/5 hover:border-purple-500/30 flex items-center justify-center transition-all duration-150" title="Email">
+                        <i data-lucide="mail" class="w-3.5 h-3.5 text-neutral-500 hover:text-purple-400 transition-colors"></i>
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-1 text-xs text-neutral-600">
+                    <span>Built with</span>
+                    <i data-lucide="heart" class="w-3 h-3 text-red-500 fill-red-500"></i>
+                    <span>by Vijay Nand</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-6 left-6 z-50 w-10 h-10 rounded-lg bg-white/5 hover:bg-blue-500/20 border border-white/10 hover:border-blue-500/30 flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+        <i data-lucide="chevron-up" class="w-4 h-4 text-neutral-400"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                preloader.style.pointerEvents = 'none';
+                setTimeout(() => preloader.remove(), 700);
+            }, 800);
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Active Nav Link
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-white', 'bg-white/5');
+                link.classList.add('text-neutral-400');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-white', 'bg-white/5');
+                    link.classList.remove('text-neutral-400');
+                }
+            });
+        });
+
+        // Back to Top
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Scroll Reveal
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = '1';
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        setTimeout(() => { bar.style.width = bar.dataset.width; }, 300);
+                    });
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        scrollRevealElements.forEach(el => { el.style.opacity = '0'; revealObserver.observe(el); });
+        document.querySelectorAll('.skill-bar-fill').forEach(bar => { bar.style.width = '0%'; });
+
+        // Counter Animation
+        function animateCounter(id, target, duration = 2000) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            let start = 0;
+            const inc = target / (duration / 16);
+            function update() {
+                start += inc;
+                if (start >= target) { el.textContent = target + '+'; return; }
+                el.textContent = Math.floor(start) + '+';
+                requestAnimationFrame(update);
+            }
+            update();
+        }
+        const heroObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => animateCounter('stat-projects', 5, 1500), 600);
+                    setTimeout(() => animateCounter('stat-tech', 15, 1800), 800);
+                    setTimeout(() => animateCounter('stat-certs', 4, 1200), 1000);
+                    heroObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        heroObs.observe(document.getElementById('hero'));
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: { bg: 'bg-green-500/10', border: 'border-green-500/30', text: 'text-green-400', icon: 'check-circle' },
+                error: { bg: 'bg-red-500/10', border: 'border-red-500/30', text: 'text-red-400', icon: 'x-circle' },
+                info: { bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-400', icon: 'info' }
+            };
+            const c = colors[type];
+            toast.className = `toast flex items-center gap-3 px-5 py-3.5 rounded-xl ${c.bg} border ${c.border} backdrop-blur-xl min-w-[280px]`;
+            toast.innerHTML = `<i data-lucide="${c.icon}" class="w-4 h-4 ${c.text} flex-shrink-0"></i><span class="text-sm ${c.text} font-medium">${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => { toast.classList.add('toast-exit'); setTimeout(() => toast.remove(), 300); }, 4000);
+        }
+
+        // Contact Form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+            setTimeout(() => {
+                btn.innerHTML = orig;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+                lucide.createIcons();
+                this.reset();
+                showToast('Message sent successfully! I\'ll get back to you soon.', 'success');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
